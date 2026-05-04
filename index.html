@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detektor Hoax Kelas</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-box {
+            background: #eff6ff;
+            border-left: 5px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+            text-align: left;
+        }
+
+        button:hover {
+            background: #f1f5f9;
+            border-color: var(--primary);
+        }
+
+        #result {
+            margin-top: 2rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .danger { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+        .success { background: #dcfce7; color: #166534; border: 1px solid #4ade80; }
+
+        .restart-btn {
+            margin-top: 15px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            display: block;
+            width: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🛡️ Detektor Hoax</h2>
+    
+    <div class="scenario-box">
+        <strong>Skenario:</strong><br>
+        Ada pesan broadcast di grup kelas tentang bantuan pemerintah Rp5.000.000. Link yang disertakan terlihat aneh (contoh: <i>bit.ly/dana-kaget-gratisss</i>). Apa yang kamu lakukan?
+    </div>
+
+    <div class="options" id="options-container">
+        <button onclick="checkAnswer(1)">1. Klik dulu, siapa tahu beruntung.</button>
+        <button onclick="checkAnswer(2)">2. Cek di situs resmi kementerian.</button>
+        <button onclick="checkAnswer(3)">3. Langsung sebar ke grup lain agar teman tahu.</button>
+    </div>
+
+    <div id="result">
+        <strong id="result-title"></strong>
+        <p id="result-text"></p>
+        <button class="restart-btn" onclick="resetGame()">Coba Lagi</button>
+    </div>
+</div>
+
+<script>
+    function checkAnswer(choice) {
+        const resultDiv = document.getElementById('result');
+        const title = document.getElementById('result-title');
+        const text = document.getElementById('result-text');
+        const options = document.getElementById('options-container');
+
+        options.style.display = 'none';
+        resultDiv.style.display = 'block';
+
+        if (choice === 1) {
+            resultDiv.className = 'danger';
+            title.innerText = "❌ Bahaya: Phishing/Malware!";
+            text.innerText = "Mengklik link sembarangan bisa membuat data pribadi kamu dicuri atau perangkatmu terkena virus. Jangan pernah klik link yang tidak jelas sumbernya!";
+        } else if (choice === 2) {
+            resultDiv.className = 'success';
+            title.innerText = "✅ Hebat! Kamu Cerdas Digital.";
+            text.innerText = "Langkah paling benar adalah melakukan verifikasi melalui kanal resmi (website berdomain .go.id atau media sosial resmi bercentang biru). Kamu telah membantu memutus rantai hoax!";
+        } else if (choice === 3) {
+            resultDiv.className = 'danger';
+            title.innerText = "❌ Bahaya: Penyebar Hoax!";
+            text.innerText = "Menyebarkan berita yang belum jelas kebenarannya hanya akan memicu kepanikan dan kebingungan. Saring sebelum sharing!";
+        }
+    }
+
+    function resetGame() {
+        document.getElementById('result').style.display = 'none';
+        document.getElementById('options-container').style.display = 'flex';
+    }
+</script>
+
+</body>
+  </html>
+  
